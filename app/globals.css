@@ -1225,7 +1225,7 @@ html.lenis, html.lenis-smooth {
   width: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 5?0px var(--container-px) 84px;
+  padding: 50px var(--container-px) 84px;
   margin-top: 12px;
 }
 
