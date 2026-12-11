@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PageAnimations from "@/components/PageAnimations";
 import { Arrow, Back, WebIcon, MapPinIcon, Tick } from "@/components/Icons";
 
 const serviceOptions = [
@@ -76,6 +77,7 @@ export default function ContactPage() {
 
   return (
     <div className="sv-page-wrapper">
+      <PageAnimations />
       {/* Floating Nav with Dropdown & Mobile Drawer */}
       <Navbar activePage="contact" ctaText="Start a Project" ctaHref="#contact-form" />
 
@@ -107,7 +109,7 @@ export default function ContactPage() {
       </header>
 
       {/* ── 2. MAIN CONTACT & RFP SECTION ── */}
-      <div className="sv-body-light">
+      <main className="sv-body-light">
         <section className="sec" style={{ paddingTop: 40 }}>
           <div className="contact-main-grid">
             {/* Left: Interactive RFP Form */}
@@ -383,9 +385,9 @@ export default function ContactPage() {
             </details>
           </div>
         </section>
+      </main>
 
-        <Footer />
-      </div>
+      <Footer />
     </div>
   );
 }

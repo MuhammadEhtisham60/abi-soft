@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PageAnimations from "@/components/PageAnimations";
 import { allProjects, getProjectById } from "@/components/projectsData";
 import { services } from "@/components/servicesData";
 import { Arrow, WebIcon, MapPinIcon } from "@/components/Icons";
@@ -54,10 +55,11 @@ export default async function CaseStudyDetailPage({ params }: Props) {
   // Find related projects (excluding current)
   const relatedProjects = allProjects
     .filter((p) => p.id !== project.id && (p.serviceCategory === project.serviceCategory || p.serviceSlugs.some((s) => project.serviceSlugs.includes(s))))
-    .slice(0, 2);
+    .slice(0, 3);
 
   return (
     <div className="cs-hub-wrapper">
+      <PageAnimations />
       {/* Floating Header Navigation */}
       <Navbar activePage="case-study" />
 

@@ -73,8 +73,8 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
         if (el) {
           e.preventDefault();
           lenis.scrollTo(el as HTMLElement, {
-            offset: -30,
-            duration: 1.3,
+            offset: -84,
+            duration: 1.25,
             easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
           });
         }

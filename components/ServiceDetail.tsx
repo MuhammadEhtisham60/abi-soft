@@ -234,7 +234,7 @@ export default function ServiceDetail({ service: s }: { service: Service }) {
       </header>
 
       {/* ── 2. MAIN CONTENT BODY (LIGHT ENTERPRISE THEME) ── */}
-      <div className="sv-body-light">
+      <main className="sv-body-light">
         {/* ── 2A. MARKET PERSPECTIVE & STRATEGIC VALUE SECTION ── */}
         <section className="sec sv-market-sec">
           <div className="head">
@@ -511,10 +511,10 @@ export default function ServiceDetail({ service: s }: { service: Service }) {
             ))}
           </div>
         </section>
+      </main>
 
-        {/* ── FOOTER ── */}
-        <Footer />
-      </div>
+      {/* ── FOOTER ── */}
+      <Footer />
     </div>
   );
 }

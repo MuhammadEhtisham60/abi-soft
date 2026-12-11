@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PageAnimations from "@/components/PageAnimations";
 import { services } from "@/components/servicesData";
 import { Arrow, PhoneIcon, Tick, LayersIcon, GlobeNetworkIcon } from "@/components/Icons";
 
@@ -67,6 +68,7 @@ function ServiceCategoryIcon({ slug }: { slug: string }) {
 export default function ServicesPage() {
   return (
     <div className="sv-page-wrapper">
+      <PageAnimations />
       {/* Floating Navbar */}
       <Navbar activePage="services" />
 
@@ -198,9 +200,21 @@ export default function ServicesPage() {
                         </div>
 
                         {/* Description */}
-                        <p style={{ fontSize: "14.5px", lineHeight: "1.65", color: "#475569", marginBottom: "16px" }}>
+                        <p style={{ fontSize: "14.5px", lineHeight: "1.65", color: "#475569", marginBottom: "12px" }}>
                           {service.intro || service.desc}
                         </p>
+                        <p style={{ fontSize: "13.5px", lineHeight: "1.65", color: "#64748b", marginBottom: "16px" }}>
+                          {service.marketPerspective.description}
+                        </p>
+
+                        {/* Core Deliverables Summary */}
+                        <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "8px", marginBottom: "16px", background: "#f8fafc", padding: "14px 16px", borderRadius: "12px", border: "1px solid #e2e8f0" }}>
+                          {service.offers.map(([offerTitle, offerDesc]) => (
+                            <div key={offerTitle} style={{ fontSize: "13px", lineHeight: "1.55", color: "#334155" }}>
+                              <strong style={{ color: "#00171f" }}>{offerTitle}:</strong> {offerDesc}
+                            </div>
+                          ))}
+                        </div>
 
                         {/* Key Highlights Checklist */}
                         {service.features && (
@@ -215,7 +229,7 @@ export default function ServicesPage() {
                         )}
 
                         {/* Tech Stack Chips */}
-                        <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
+                        <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", marginBottom: "14px" }}>
                           {service.stack.slice(0, 6).map((tech) => (
                             <span
                               key={tech}
@@ -233,6 +247,18 @@ export default function ServicesPage() {
                             </span>
                           ))}
                         </div>
+
+                        {/* Related Case Studies */}
+                        {service.projects.length > 0 && (
+                          <div className="cs-service-links">
+                            <span className="cs-service-links-lbl">Case Studies:</span>
+                            {service.projects.map((proj) => (
+                              <Link key={proj.id} href={`/case-study/${proj.id}`} className="cs-service-link-pill">
+                                {proj.shortTitle}
+                              </Link>
+                            ))}
+                          </div>
+                        )}
                       </div>
 
                       {/* Actions */}
@@ -322,7 +348,7 @@ export default function ServicesPage() {
               Enterprise Standards. <span className="proc-title-blue">Zero Surprises.</span>
             </h2>
             <p className="lead" style={{ color: "#64748b", fontSize: "15px", lineHeight: "1.6" }}>
-              Every engagement is backed by transparent contracts, US-based leadership, and strict quality assurance SLAs.
+              Every engagement is backed by transparent fixed-scope or dedicated-sprint contracts, US-based technical leadership, automated testing, and strict quality assurance SLAs. Whether you are launching a custom SaaS platform, modernizing legacy operations with CRM or ERP software, or automating workflows with enterprise AI, you retain 100% ownership of your codebase, documentation, and cloud infrastructure from day one.
             </p>
           </div>
 
@@ -404,6 +430,43 @@ export default function ServicesPage() {
                 Registered in the USA with dedicated account executives accessible by phone and video across all US time zones.
               </p>
             </div>
+          </div>
+        </section>
+
+        {/* ── 3B. SERVICE BUYER QUESTIONS ── */}
+        <section className="sec" style={{ paddingTop: "0", paddingBottom: "48px" }}>
+          <div className="head" style={{ textAlign: "center", maxWidth: "700px", margin: "0 auto 32px" }}>
+            <div className="svc-pill-badge">
+              <span>SERVICE INSIGHTS</span>
+            </div>
+            <h2 style={{ fontSize: "clamp(26px, 3vw, 36px)", fontWeight: 800, color: "#00171f", marginBottom: "10px" }}>
+              Common Questions About Our <span className="proc-title-blue">Development Services</span>
+            </h2>
+            <p className="lead" style={{ color: "#64748b", fontSize: "15px", lineHeight: "1.65" }}>
+              Direct answers on software costs, delivery timelines, technology choices, and full intellectual property ownership before you start.
+            </p>
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))", gap: "18px" }}>
+            {services.flatMap((s) =>
+              s.faq.slice(0, 2).map(([q, a]) => (
+                <div
+                  key={`${s.slug}-${q}`}
+                  style={{
+                    background: "#ffffff",
+                    border: "1px solid #e2e8f0",
+                    borderRadius: "16px",
+                    padding: "22px 24px",
+                  }}
+                >
+                  <h3 style={{ fontSize: "16px", fontWeight: 700, color: "#00171f", marginBottom: "8px" }}>
+                    {q}
+                  </h3>
+                  <p style={{ fontSize: "13.5px", color: "#475569", lineHeight: "1.65", margin: 0 }}>
+                    {a}
+                  </p>
+                </div>
+              ))
+            )}
           </div>
         </section>
 

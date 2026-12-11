@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { services } from "./servicesData";
+import { navServices as services } from "./navServices";
 import { Arrow } from "./Icons";
 
 type NavbarProps = {

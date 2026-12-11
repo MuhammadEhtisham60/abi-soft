@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { services } from "./servicesData";
+import { navServices as services } from "./navServices";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 

@@ -1,0 +1,30 @@
+# KoderFors Technologies & Digital Solutions
+
+> KoderFors is a USA-based custom software, web, mobile, and AI engineering agency serving businesses worldwide with 100% client source code and intellectual property ownership.
+
+## Core Services
+- [AI Development Services](https://www.koderfors.com/services/ai-solutions): Enterprise RAG chatbots, LLM integrations, autonomous workflow automation, and predictive analytics.
+- [Custom Software, SaaS, CRM & ERP Development](https://www.koderfors.com/services/software-development): Multi-tenant SaaS platforms, custom CRM/ERP systems, and scalable backend APIs.
+- [Web Application, React.js & Next.js Development](https://www.koderfors.com/services/website-development): SEO-ready Next.js web applications, headless CMS platforms, and custom e-commerce storefronts.
+- [Mobile App Development Services](https://www.koderfors.com/services/app-development): Cross-platform (React Native, Flutter) and native (Swift, Kotlin) iOS and Android applications.
+- [UI/UX Design Services & Product Design Systems](https://www.koderfors.com/services/graphics-ui-ux-design): Conversion-focused Figma design systems, SaaS product interfaces, and brand identity.
+
+## Verified Production Case Studies
+- [Case Studies Overview](https://www.koderfors.com/case-study): Portfolio of 9 production platforms built by KoderFors.
+- [Luxury Explorers ERP](https://www.koderfors.com/case-study/luxury-explorers-erp): Dual-database enterprise accounting and multi-destination RFP platform.
+- [Sublime VIP Concierge](https://www.koderfors.com/case-study/sublime-vip-concierge): Multi-tenant luxury travel, private aviation charter, and Amadeus GDS booking engine.
+- [CAFL AI Legal Intelligence](https://www.koderfors.com/case-study/cafl-ai-legal-rag): Conversational legal RAG platform with verified statutory citations and Stripe billing.
+- [Ownify AI (MaaS)](https://www.koderfors.com/case-study/ownify-ai-maas): Multi-tenant SaaS visual website builder with schema isolation and automated DNS/SSL provisioning.
+- [EpsteinFiles Search](https://www.koderfors.com/case-study/epstein-files-investigative): High-concurrency investigative document intelligence and vector search platform.
+- [Luxury Explorers Collection (LEC)](https://www.koderfors.com/case-study/luxury-explorers-collection-lec): Next.js 14 luxury villa rental storefront and reservation management system.
+- [VibeLink Campus Platform](https://www.koderfors.com/case-study/vibelink-campus-community): Higher education club governance, event approval, and ticketing portal.
+- [BES HR & Payroll Portal](https://www.koderfors.com/case-study/bes-hr-payroll-portal): Enterprise HRMS with biometric attendance reconciliation and payroll generation.
+- [UAE Social Welfare Portal](https://www.koderfors.com/case-study/uae-social-welfare-portal): Bilingual (Arabic/English RTL) citizen aid portal with UAE PASS SSO.
+
+## Company & Contact
+- [Home](https://www.koderfors.com/)
+- [Services Directory](https://www.koderfors.com/services)
+- [About KoderFors](https://www.koderfors.com/about)
+- [Engineering Team](https://www.koderfors.com/team)
+- [Contact & Project Inquiry](https://www.koderfors.com/contact)
+- [XML Sitemap](https://www.koderfors.com/sitemap.xml)

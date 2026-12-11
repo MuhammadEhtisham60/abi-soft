@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PageAnimations from "@/components/PageAnimations";
 import DigitalSpireVisual from "@/components/DigitalSpireVisual";
 import { Arrow, Back, MapPinIcon, GlobeNetworkIcon, LayersIcon, PhoneIcon, WebIcon } from "@/components/Icons";
 
@@ -26,6 +27,7 @@ export default function AboutPage() {
 
   return (
     <div className="sv-page-wrapper">
+      <PageAnimations />
       {/* Floating Nav with Dropdown & Mobile Drawer */}
       <Navbar activePage="about" />
 
@@ -87,7 +89,7 @@ export default function AboutPage() {
       </header>
 
       {/* ── 2. MAIN BODY CONTENT ── */}
-      <div className="sv-body-light">
+      <main className="sv-body-light">
         {/* Mission & Vision */}
         <section className="sec">
           <div className="about-split-grid">
@@ -208,7 +210,7 @@ export default function AboutPage() {
               </div>
               <h2>Serving Clients Worldwide Across Every Time Zone</h2>
               <p>
-                Our remote-first infrastructure and round-the-clock engineering workflows enable seamless collaboration with clients in North America, the UK, Europe, the Middle East, and Asia-Pacific.
+                Our remote-first infrastructure and round-the-clock engineering workflows enable seamless collaboration with clients in North America, the UK, Europe, the Middle East, and Asia-Pacific. Every engagement includes transparent two-week sprint demos, automated testing pipelines, documented REST or GraphQL APIs, and complete source code transfer so your internal team can scale confidently after launch.
               </p>
               <div className="about-global-features">
                 <div>
@@ -274,9 +276,9 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
+      </main>
 
-        <Footer />
-      </div>
+      <Footer />
     </div>
   );
 }

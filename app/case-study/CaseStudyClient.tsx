@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PageAnimations from "@/components/PageAnimations";
 import { allProjects, type ProjectCaseStudy } from "@/components/projectsData";
 import { services } from "@/components/servicesData";
 import { Arrow, WebIcon, MapPinIcon } from "@/components/Icons";
@@ -27,6 +28,7 @@ export default function CaseStudyClient() {
 
   return (
     <div className="cs-hub-wrapper">
+      <PageAnimations />
       {/* Floating Header Navigation */}
       <Navbar activePage="case-study" />
 

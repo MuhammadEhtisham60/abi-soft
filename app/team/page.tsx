@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PageAnimations from "@/components/PageAnimations";
 import { Arrow, PhoneIcon, WebIcon, MapPinIcon } from "@/components/Icons";
 
 export const metadata: Metadata = {
@@ -144,6 +145,7 @@ const specializedSquads = [
 export default function TeamPage() {
   return (
     <div className="sv-page-wrapper">
+      <PageAnimations />
       {/* Navigation */}
       <Navbar activePage="team" />
 
@@ -181,7 +183,7 @@ export default function TeamPage() {
       </header>
 
       {/* ── MAIN BODY CONTENT ── */}
-      <div className="sv-body-light">
+      <main className="sv-body-light">
         {/* Leadership Roster */}
         <section className="sec">
           <div className="head">
@@ -357,10 +359,10 @@ export default function TeamPage() {
             </div>
           </div>
         </section>
+      </main>
 
-        {/* Global Footer */}
-        <Footer />
-      </div>
+      {/* Global Footer */}
+      <Footer />
     </div>
   );
 }
