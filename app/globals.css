@@ -1225,7 +1225,7 @@ html.lenis, html.lenis-smooth {
   width: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 50px var(--container-px) 84px;
+  padding: 5drives real growth?0px var(--container-px) 84px;
   margin-top: 12px;
 }
 
@@ -1791,10 +1791,9 @@ html.lenis, html.lenis-smooth {
 
 .contact-content h2 em {
   font-style: normal;
-  color: #003459;
-  background: linear-gradient(135deg, #7dd3fc 0%, #003459 50%, #ffffff 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #ffffff;
+  background: none;
+  -webkit-text-fill-color: #ffffff;
   display: inline-block;
 }
 
