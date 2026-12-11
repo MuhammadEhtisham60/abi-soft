@@ -5,9 +5,19 @@ import Footer from "@/components/Footer";
 import { Arrow, PhoneIcon, WebIcon, MapPinIcon } from "@/components/Icons";
 
 export const metadata: Metadata = {
-  title: "Our Team – KoderFors Technologies & Digital Solutions",
+  title: "Engineering Leadership & Software Team | KoderFors",
   description:
-    "Meet the senior engineers, AI architects, and product designers behind KoderFors Technologies & Digital Solutions. USA-based technical leadership delivering custom digital engineering worldwide.",
+    "Meet the senior software engineers, AI architects, and product designers at KoderFors delivering custom software and web platforms worldwide.",
+  alternates: {
+    canonical: "https://www.koderfors.com/team",
+  },
+  openGraph: {
+    title: "Engineering Leadership & Software Team | KoderFors",
+    description:
+      "Meet the senior software engineers, AI architects, and product designers at KoderFors delivering custom software and web platforms worldwide.",
+    url: "https://www.koderfors.com/team",
+    type: "website",
+  },
 };
 
 interface TeamMember {
@@ -216,17 +226,7 @@ export default function TeamPage() {
                       <span className="team-location-pill">{member.location}</span>
                     )}
                     {member.email && (
-                      <a
-                        href={`mailto:${member.email}`}
-                        style={{
-                          display: "inline-block",
-                          marginTop: 6,
-                          fontSize: 13,
-                          fontWeight: 500,
-                          color: "#003459",
-                          textDecoration: "none",
-                        }}
-                      >
+                      <a href={`mailto:${member.email}`} className="team-email-link">
                         {member.email}
                       </a>
                     )}

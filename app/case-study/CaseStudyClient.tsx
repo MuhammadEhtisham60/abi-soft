@@ -5,7 +5,8 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { allProjects, type ProjectCaseStudy } from "@/components/projectsData";
-import { Arrow, PhoneIcon, WebIcon, MapPinIcon } from "@/components/Icons";
+import { services } from "@/components/servicesData";
+import { Arrow, WebIcon, MapPinIcon } from "@/components/Icons";
 
 const filterCategories = [
   "All Projects",
@@ -126,6 +127,38 @@ export default function CaseStudyClient() {
               <h2 className="sv-project-card-title">{proj.title}</h2>
               <p className="sv-project-card-desc">{proj.shortDesc}</p>
 
+              {/* Project Visual Showcase */}
+              {proj.image && (
+                <div className="cs-project-visual-wrap">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={proj.image}
+                    alt={`${proj.shortTitle} — ${proj.category} platform engineered by KoderFors`}
+                    width={1200}
+                    height={675}
+                    className="cs-project-visual-img"
+                    loading={idx === 0 ? "eager" : "lazy"}
+                    decoding="async"
+                  />
+                </div>
+              )}
+
+              {/* Challenge, Solution & Business Impact */}
+              <div className="cs-impact-grid">
+                <div className="cs-impact-card">
+                  <span className="cs-impact-label">Client Challenge</span>
+                  <p>{proj.challenge}</p>
+                </div>
+                <div className="cs-impact-card">
+                  <span className="cs-impact-label">Solution Engineered</span>
+                  <p>{proj.solution}</p>
+                </div>
+                <div className="cs-impact-card cs-impact-highlight">
+                  <span className="cs-impact-label">Business Impact</span>
+                  <p>{proj.impact}</p>
+                </div>
+              </div>
+
               {/* Technical Overview Box */}
               <div className="sv-project-overview-box">
                 <h3 className="sv-project-subhead">Architecture &amp; Operational Overview</h3>
@@ -190,12 +223,26 @@ export default function CaseStudyClient() {
 
               {/* Tags & Action Bar */}
               <div className="sv-project-footer">
-                <div className="sv-project-tags">
-                  {proj.tags.map((tag) => (
-                    <span key={tag} className="sv-project-tag-pill">
-                      {tag}
-                    </span>
-                  ))}
+                <div className="cs-footer-meta">
+                  <div className="sv-project-tags">
+                    {proj.tags.map((tag) => (
+                      <span key={tag} className="sv-project-tag-pill">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="cs-service-links">
+                    <span className="cs-service-links-lbl">Related Services:</span>
+                    {proj.serviceSlugs.map((slug) => {
+                      const svc = services.find((s) => s.slug === slug);
+                      if (!svc) return null;
+                      return (
+                        <Link key={slug} href={`/services/${slug}`} className="cs-service-link-pill">
+                          {svc.t}
+                        </Link>
+                      );
+                    })}
+                  </div>
                 </div>
                 <div className="sv-project-actions">
                   <Link href={`/case-study/${proj.id}`} className="sv-proj-btn-primary">

@@ -9,15 +9,15 @@ export default function AboutSection() {
       <div className="about-content">
         <div className="about-pill-badge">
           <span className="about-pill-dot" />
-          <span>USA Based</span>
+          <span>USA Based Engineering Partner</span>
         </div>
         <h2>
-          Let&apos;s change the world,
+          Eliminate operational bottlenecks,
           <br className="about-h2-br" />
-          <em>one digital solution at a time.</em>
+          <em>scale with custom software.</em>
         </h2>
         <p className="lead">
-          KoderFors Technologies &amp; Digital Solutions partners with businesses of every size, delivering AI, software, web, apps and design to clients around the globe.
+          Off-the-shelf tools and manual spreadsheets slow growing teams down. KoderFors Technologies designs and builds custom software, Next.js web applications, mobile apps, and AI automation tailored to your exact workflows—with full code ownership.
         </p>
 
         <div className="about-features">
@@ -33,12 +33,7 @@ export default function AboutSection() {
                   Global Delivery
                 </span>
               </div>
-              <small>Remote-first delivery across every time zone Frequently asked</small>
-              {/* <div className="about-feat-tags">
-                <span className="about-feat-tag">🇺🇸 US-Managed</span>
-                <span className="about-feat-tag">⚡ Rapid Sprints</span>
-                <span className="about-feat-tag">🌐 20+ Countries</span>
-              </div> */}
+              <small>Remote-first engineering delivery across North America, Europe, and global time zones</small>
             </div>
           </div>
         </div>

@@ -12,30 +12,33 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.koderfors.com"),
-  title: "KoderFors – Enterprise Software, AI & Digital Solutions",
+  title: "KoderFors – Custom Software, Web, Mobile & AI Development",
   description:
-    "KoderFors engineers scalable cloud platforms, custom web and mobile applications, and intelligent AI automation for businesses worldwide.",
+    "KoderFors delivers custom software development, Next.js web applications, mobile apps, and enterprise AI automation tailored to help businesses scale.",
+  alternates: {
+    canonical: "https://www.koderfors.com/",
+  },
   openGraph: {
-    title: "KoderFors – Enterprise Software, AI & Digital Solutions",
+    title: "KoderFors – Custom Software, Web, Mobile & AI Development",
     description:
-      "KoderFors engineers scalable cloud platforms, custom web and mobile applications, and intelligent AI automation for businesses worldwide.",
-    url: "https://www.koderfors.com",
+      "KoderFors delivers custom software development, Next.js web applications, mobile apps, and enterprise AI automation tailored to help businesses scale.",
+    url: "https://www.koderfors.com/",
     siteName: "KoderFors",
     images: [
       {
         url: "/images/og-koderfors.png",
         width: 1200,
         height: 630,
-        alt: "KoderFors – Enterprise Software, AI & Digital Solutions",
+        alt: "KoderFors – Custom Software, Web, Mobile & AI Development",
       },
     ],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "KoderFors – Enterprise Software, AI & Digital Solutions",
+    title: "KoderFors – Custom Software, Web, Mobile & AI Development",
     description:
-      "KoderFors engineers scalable cloud platforms, custom web and mobile applications, and intelligent AI automation for businesses worldwide.",
+      "KoderFors delivers custom software development, Next.js web applications, mobile apps, and enterprise AI automation tailored to help businesses scale.",
     images: ["/images/og-koderfors.png"],
   },
   other: {
@@ -43,6 +46,25 @@ export const metadata: Metadata = {
     "supported-color-schemes": "light",
   },
 };
+
+const orgJsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "KoderFors Technologies & Digital Solutions",
+    alternateName: "KoderFors",
+    url: "https://www.koderfors.com",
+    logo: "https://www.koderfors.com/icon.png",
+    email: "mzleodye75@gmail.com",
+    areaServed: "Worldwide",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "KoderFors",
+    url: "https://www.koderfors.com",
+  },
+];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -53,6 +75,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preload" as="image" href="/images/slides/slide-1.webp" type="image/webp" />
       </head>
       <body className={inter.className} style={{ colorScheme: "light" }} suppressHydrationWarning>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+        />
         <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>

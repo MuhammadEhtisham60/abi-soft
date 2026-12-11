@@ -4,7 +4,8 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { allProjects, getProjectById } from "@/components/projectsData";
-import { Arrow, PhoneIcon, WebIcon, MapPinIcon } from "@/components/Icons";
+import { services } from "@/components/servicesData";
+import { Arrow, WebIcon, MapPinIcon } from "@/components/Icons";
 
 export const dynamicParams = false;
 
@@ -28,6 +29,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       "Enterprise Case Study",
       "KoderFors Technologies",
     ],
+    alternates: {
+      canonical: `https://www.koderfors.com/case-study/${project.id}`,
+    },
+    openGraph: {
+      title: project.seoMetadata.metaTitle || `${project.shortTitle} – Case Study | KoderFors`,
+      description: project.seoMetadata.metaDescription || project.shortDesc,
+      url: `https://www.koderfors.com/case-study/${project.id}`,
+      type: "article",
+      images: project.image ? [{ url: project.image, width: 1200, height: 675, alt: project.shortTitle }] : undefined,
+    },
   };
 }
 
@@ -92,12 +103,44 @@ export default async function CaseStudyDetailPage({ params }: Props) {
               ← View All Case Studies
             </Link>
           </div>
+
+          {/* Project Hero Visual */}
+          {project.image && (
+            <div className="cs-detail-hero-visual">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={project.image}
+                alt={`${project.shortTitle} — ${project.category} architecture by KoderFors`}
+                width={1200}
+                height={675}
+                className="cs-project-visual-img"
+                loading="eager"
+                fetchPriority="high"
+              />
+            </div>
+          )}
         </div>
       </header>
 
       {/* ── 2. MAIN TECHNICAL SPECIFICATION BODY ── */}
       <main className="sv-projects-sec" style={{ paddingTop: 40, paddingBottom: 60 }}>
         <div className="sv-project-card" style={{ boxShadow: "0 10px 40px rgba(0, 23, 31, 0.06)" }}>
+          {/* Challenge, Solution & Business Value */}
+          <div className="cs-impact-grid" style={{ marginBottom: 36 }}>
+            <div className="cs-impact-card">
+              <span className="cs-impact-label">Client Challenge</span>
+              <p>{project.challenge}</p>
+            </div>
+            <div className="cs-impact-card">
+              <span className="cs-impact-label">Solution Engineered</span>
+              <p>{project.solution}</p>
+            </div>
+            <div className="cs-impact-card cs-impact-highlight">
+              <span className="cs-impact-label">Value &amp; Impact Delivered</span>
+              <p>{project.impact}</p>
+            </div>
+          </div>
+
           {/* Section 1: Deep Architectural Overview */}
           <div style={{ marginBottom: 36 }}>
             <div className="svc-pill-badge" style={{ marginBottom: 12 }}>
@@ -192,12 +235,16 @@ export default async function CaseStudyDetailPage({ params }: Props) {
               ))}
             </div>
 
-            <div style={{ display: "flex", gap: 10 }}>
-              {project.serviceSlugs.map((slug) => (
-                <Link key={slug} href={`/services/${slug}`} className="sv-proj-btn-outline" style={{ fontSize: 12, padding: "6px 14px" }}>
-                  Related Service: {slug.replace(/-/g, " ").toUpperCase()} →
-                </Link>
-              ))}
+            <div className="cs-service-links">
+              <span className="cs-service-links-lbl">Related Services:</span>
+              {project.serviceSlugs.map((slug) => {
+                const svc = services.find((s) => s.slug === slug);
+                return (
+                  <Link key={slug} href={`/services/${slug}`} className="cs-service-link-pill">
+                    {svc ? svc.t : slug.replace(/-/g, " ")} →
+                  </Link>
+                );
+              })}
             </div>
           </div>
         </div>

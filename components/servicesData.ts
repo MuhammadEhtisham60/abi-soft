@@ -54,6 +54,9 @@ export type Service = {
   slug: string;
   t: string;
   p: string;
+  metaTitle: string;
+  metaDescription: string;
+  keywords: string[];
   intro: string;
   d: string[];
   big?: boolean;
@@ -86,6 +89,16 @@ export const services: Service[] = [
     slug: "ai-solutions",
     t: "AI Solutions",
     p: "Smarter Technology. Better Tomorrow.",
+    metaTitle: "AI Development Services & Custom Automation | KoderFors",
+    metaDescription:
+      "Enterprise AI development services: custom RAG chatbots, workflow automation, LLM integrations, and predictive analytics built to cut manual work and scale.",
+    keywords: [
+      "AI Development Services",
+      "Enterprise AI Solutions",
+      "Custom RAG Chatbots",
+      "AI Workflow Automation",
+      "LLM Integration Services",
+    ],
     big: true,
     category: "Artificial Intelligence & Autonomous Systems",
     image: "/images/ai-ser.webp",
@@ -292,10 +305,22 @@ export const services: Service[] = [
     ],
     stack: ["OpenAI GPT-4o", "Claude 3.5", "Python", "FastAPI", "LangChain", "Pinecone", "n8n", "Docker", "AWS Bedrock"],
     faq: [
-      ["Do I need my own labeled data to get started with AI?", "Not necessarily. We can start by utilizing your existing documentation (SOPs, PDF manuals, website content, CRM notes) via RAG (Retrieval-Augmented Generation), then progressively fine-tune custom models as your dataset matures."],
-      ["Is our proprietary company data kept completely private and secure?", "Yes. We enforce enterprise-grade security protocols where zero client data is used for model training. We can deploy in your private AWS/Azure/GCP cloud VPC or self-hosted servers with full SOC2 and HIPAA compliance."],
-      ["Can your AI solutions integrate with our existing software tools?", "Absolutely. We build standard REST/GraphQL APIs and webhooks that connect seamlessly with Salesforce, HubSpot, Zendesk, Slack, Shopify, PostgreSQL, Google Workspace, and proprietary databases."],
-      ["How do you prevent AI hallucinations and ensure accuracy?", "We use strict Retrieval-Augmented Generation (RAG) with similarity thresholding, deterministic guardrail filters (Guardrails AI), and fallback rules that cite exact source citations for every single answer."],
+      [
+        "How much does custom AI development cost?",
+        "Custom AI development typically ranges from \$10,000 for a focused RAG assistant or workflow automation to \$40,000+ for multi-agent enterprise platforms. Final cost depends on data sources, model hosting (cloud API vs. private VPC), security compliance, and third-party CRM or ERP integrations."
+      ],
+      [
+        "How long does it take to build a custom AI or RAG solution?",
+        "Most production RAG chatbots and workflow automations launch in 4 to 8 weeks. We start with your existing SOPs, PDFs, and knowledge bases—no labeled training data required—and ship working milestones every two weeks."
+      ],
+      [
+        "Is proprietary company data kept private with enterprise AI?",
+        "Yes—your business data is never used to train public AI models. We deploy inside private AWS, Azure, or GCP VPCs with role-based access control, encrypted vector storage, and mutual NDAs."
+      ],
+      [
+        "How do you prevent AI hallucinations in business chatbots?",
+        "We prevent hallucinations by grounding every response in Retrieval-Augmented Generation (RAG) with strict similarity thresholds, deterministic guardrails, and inline source citations back to your verified documents."
+      ],
     ],
     guarantees: [
       { title: "100% IP & Model Ownership", desc: "You own all code, configurations, embeddings, and architecture without licensing lock-in." },
@@ -309,6 +334,17 @@ export const services: Service[] = [
     slug: "software-development",
     t: "Software Development",
     p: "Custom Solutions for Your Business.",
+    metaTitle: "Custom Software, SaaS, CRM & ERP Development | KoderFors",
+    metaDescription:
+      "Custom software development services for SaaS, CRM, ERP, and healthcare platforms. Scalable APIs, cloud architecture, and 100% source code ownership.",
+    keywords: [
+      "Custom Software Development Services",
+      "SaaS Application Development",
+      "CRM Software Development",
+      "ERP Software Development",
+      "Backend Development Services",
+      "Full Stack Development Services",
+    ],
     category: "Enterprise Software & Cloud Platforms",
     image: "/images/service-tech-featured.webp",
     desc: "Custom software built around how your business really works: internal tools, customer platforms and integrations that scale as you grow.",
@@ -514,10 +550,22 @@ export const services: Service[] = [
     ],
     stack: ["React", "Next.js", "Node.js", "Python", "PostgreSQL", "Redis", "Docker", "AWS", "Terraform"],
     faq: [
-      ["Will our company own 100% of the source code and IP?", "Yes. Upon project completion and final milestone settlement, all intellectual property, source code repositories, database schemas, and documentation are transferred 100% to you. There are zero recurring per-seat fees."],
-      ["How do we start a custom software project?", "We begin with a technical discovery call to map your business logic, edge cases, and user journeys. We then deliver a clear, fixed-price or dedicated-sprint technical scope with guaranteed milestones."],
-      ["How do you handle security, testing, and compliance?", "Every codebase undergoes automated unit testing, end-to-end integration testing, static analysis, and vulnerability scans. We build to SOC2, HIPAA, and GDPR standards with encrypted storage and token-based auth."],
-      ["What happens after launch? Do you provide ongoing maintenance?", "Yes. We offer flexible SLA support packages that include proactive server monitoring, regular security patches, performance tuning, and on-demand feature additions."],
+      [
+        "How much does custom software or CRM/ERP development cost?",
+        "Custom software, CRM, or ERP development generally starts around \$15,000–\$30,000 for an MVP and scales to \$50,000+ for multi-tenant enterprise platforms. Costs are driven by user roles, database complexity, third-party integrations, and compliance requirements."
+      ],
+      [
+        "What is the difference between custom software and off-the-shelf software?",
+        "Custom software is built specifically around your workflows with 100% ownership and zero per-seat licensing fees, whereas off-the-shelf software forces your team into rigid templates and recurring per-user subscriptions. Custom platforms also integrate cleanly with legacy ERPs and proprietary APIs."
+      ],
+      [
+        "How can I build a scalable SaaS application?",
+        "Start by choosing multi-tenant database isolation, stateless backend APIs, background job queues, and automated CI/CD from day one. We architect SaaS platforms on Next.js, Node.js or Python/Django, PostgreSQL, and Redis so you can onboard thousands of tenants without re-architecting."
+      ],
+      [
+        "Who owns the source code and IP after custom software development?",
+        "You own 100% of the source code, git repositories, database schemas, and intellectual property upon milestone completion, with zero vendor lock-in."
+      ],
     ],
     guarantees: [
       { title: "100% Source Code Ownership", desc: "Full git repository transfer with zero licensing restrictions or proprietary locks." },
@@ -531,6 +579,16 @@ export const services: Service[] = [
     slug: "website-development",
     t: "Website Development",
     p: "Modern Websites. Stronger Brands.",
+    metaTitle: "Web Application, React.js & Next.js Development | KoderFors",
+    metaDescription:
+      "High-converting web application development using React.js and Next.js. Fast, SEO-ready platforms, headless CMS, and custom e-commerce built to scale.",
+    keywords: [
+      "Web Application Development",
+      "Next.js Development Services",
+      "React.js Development Services",
+      "Full Stack Development Services",
+      "Custom Web Development",
+    ],
     category: "Modern Web Engineering & Headless CMS",
     image: "/images/website-development.webp",
     desc: "Fast, modern websites that look sharp on every device and turn visitors into customers.",
@@ -736,10 +794,22 @@ export const services: Service[] = [
     ],
     stack: ["Next.js 15", "React 19", "TypeScript", "Sanity CMS", "Shopify Plus", "Tailwind CSS", "GSAP", "Vercel", "Stripe"],
     faq: [
-      ["Will our website look great and load fast on mobile devices?", "Yes. Every website we build is designed mobile-first and tested across 30+ screen resolutions and modern browsers to guarantee smooth 60fps performance."],
-      ["Can our internal marketing team update content without developers?", "Yes. We configure intuitive Headless CMS platforms (such as Sanity, Strapi, or WordPress) where you can easily edit copy, upload images, and create new pages."],
-      ["Do you handle website hosting, domains, and business emails?", "We can configure and manage everything for you on high-performance edge networks like Vercel and Cloudflare, ensuring 99.99% uptime and SSL encryption."],
-      ["How do you ensure our existing Google search rankings are protected?", "We perform strict 301 URL redirect mapping, migrate all meta tags and structured schema data, and submit updated XML sitemaps to Google Search Console to preserve and boost search rankings."],
+      [
+        "What is the difference between React.js and Next.js?",
+        "React.js is a client-side UI library for building interactive interfaces, while Next.js is a full-stack React framework that adds server-side rendering (SSR), static generation, API routes, and built-in SEO optimization. For public websites and scalable web apps, Next.js delivers faster first-paint speeds and stronger Google indexing."
+      ],
+      [
+        "How long does it take to develop a custom web application?",
+        "A marketing website or headless CMS build typically takes 3 to 6 weeks, while a full-stack web application with authentication, payments, and dashboards takes 6 to 12 weeks. Timelines depend on custom integrations and design complexity."
+      ],
+      [
+        "Which technology is best for building scalable web applications?",
+        "Next.js with React, TypeScript, and PostgreSQL (backed by Redis caching and edge CDNs like Vercel or Cloudflare) is one of the most reliable stacks for scalable web applications. It combines fast page loads with clean backend APIs."
+      ],
+      [
+        "How do you protect SEO rankings during a website redesign?",
+        "We map every legacy URL with 301 redirects, preserve structured metadata and canonical tags, optimize Core Web Vitals, and submit updated XML sitemaps to Google Search Console."
+      ],
     ],
     guarantees: [
       { title: "90+ Google PageSpeed Guarantee", desc: "We optimize all assets and code to ensure lightning-fast sub-second loading." },
@@ -753,6 +823,15 @@ export const services: Service[] = [
     slug: "app-development",
     t: "App Development",
     p: "Ideas to Powerful Mobile Apps.",
+    metaTitle: "Mobile App Development Services (iOS & Android) | KoderFors",
+    metaDescription:
+      "End-to-end mobile app development services for iOS and Android using React Native, Flutter, Swift, and Kotlin. Fast, reliable apps built for growth.",
+    keywords: [
+      "Mobile App Development Services",
+      "React Native App Development",
+      "iOS and Android App Development",
+      "Cross-Platform App Development",
+    ],
     category: "Mobile Application Engineering (iOS & Android)",
     image: "/images/app-development.webp",
     desc: "From first sketch to the app stores: mobile apps for iOS and Android that people enjoy using.",
@@ -958,10 +1037,22 @@ export const services: Service[] = [
     ],
     stack: ["React Native", "Flutter", "Swift", "Kotlin", "Firebase", "Node.js", "GraphQL", "Fastlane", "PostgreSQL"],
     faq: [
-      ["Should we build using Cross-Platform (React Native/Flutter) or Native?", "For 90% of business applications, cross-platform (React Native/Flutter) is the recommended route: it cuts development cost by ~50%, provides simultaneous iOS & Android releases, and delivers native 60fps performance. For specialized hardware/AR apps, we build native Swift/Kotlin."],
-      ["Can you help us publish and manage the apps on the Apple and Google stores?", "Yes. We handle the entire submission process, including store metadata, screenshot design, privacy policy compliance, age ratings, and working through store review guidelines until live approval."],
-      ["Can our app work offline when users have poor network connectivity?", "Yes. We implement offline-first caching architectures with SQLite or MMKV, allowing users to browse, create drafts, and view data offline. Changes automatically sync to the cloud once internet is restored."],
-      ["How do in-app subscriptions and payment gateways work on mobile?", "We integrate with Apple In-App Purchases, Google Play Billing, and RevenueCat for digital subscriptions, as well as Stripe and Apple Pay for physical goods and services."],
+      [
+        "Should I choose React Native, Flutter, or native iOS and Android?",
+        "For most business and SaaS mobile apps, cross-platform frameworks like React Native or Flutter cut development cost by up to 40–50% by sharing one codebase across iOS and Android. Native Swift or Kotlin is best when you need heavy 3D, AR, or specialized hardware access."
+      ],
+      [
+        "How much does it cost to build a mobile app?",
+        "A focused cross-platform MVP typically starts between \$15,000 and \$30,000, while complex apps with real-time chat, payments, offline sync, and custom backends range from \$35,000 to \$75,000+."
+      ],
+      [
+        "Can a mobile app work offline and sync automatically?",
+        "Yes—using local storage engines like SQLite or MMKV, users can view records and save drafts offline, and the app automatically syncs changes once connectivity returns."
+      ],
+      [
+        "How do you handle App Store and Google Play submissions?",
+        "We manage the complete release pipeline, including store metadata, privacy compliance, TestFlight/Play Console builds, and resolving App Review feedback until live approval."
+      ],
     ],
     guarantees: [
       { title: "100% App Store Approval Guarantee", desc: "We guarantee approval on both Apple App Store and Google Play Store." },
@@ -975,6 +1066,16 @@ export const services: Service[] = [
     slug: "graphics-ui-ux-design",
     t: "Graphics & UI/UX Design",
     p: "Creative Designs. Lasting Impressions.",
+    metaTitle: "UI/UX Design Services & Product Design Systems | KoderFors",
+    metaDescription:
+      "Conversion-focused UI/UX design services, Figma design systems, SaaS product interfaces, and brand identity crafted to boost user engagement and trust.",
+    keywords: [
+      "UI/UX Design Services",
+      "Product Design Services",
+      "Figma Design Systems",
+      "SaaS UI/UX Design",
+      "Brand Identity Design",
+    ],
     category: "Brand Identity, Product Design & UI/UX Systems",
     image: "/images/ui-design.webp",
     desc: "Design that makes your brand memorable and your product easy to use, from logos to complete website and app interfaces.",
@@ -1180,10 +1281,22 @@ export const services: Service[] = [
     ],
     stack: ["Figma", "Illustrator", "Photoshop", "InDesign", "Framer", "Lottie", "Tokens Studio", "Storybook"],
     faq: [
-      ["What file formats and deliverables will I receive?", "You receive full ownership of the master Figma workspace, vector source files (.AI, .EPS, .SVG), production-ready web assets (.PNG, .WebP), brand guidelines PDF, and design token JSON files."],
-      ["Can you redesign an existing product or brand?", "Yes. We can perform a targeted UI/UX overhaul or full visual rebrand, auditing existing pain points and preserving established brand equity while modernizing the aesthetic."],
-      ["Can your team also code and build the designs into a live application?", "Yes! KoderFors is a full-service digital engineering team. Our developers work directly with our designers to turn approved Figma designs into pixel-perfect Next.js web platforms and mobile apps."],
-      ["How many design revision rounds are included?", "We work collaboratively in transparent agile milestones. Each design phase includes dedicated feedback rounds to ensure every screen and interaction aligns 100% with your vision."],
+      [
+        "What is the difference between UI design and UX design?",
+        "UX (User Experience) design focuses on user flows, information architecture, and how easily customers accomplish goals, while UI (User Interface) design covers typography, color systems, and visual components. Strong digital products require both working together."
+      ],
+      [
+        "What deliverables are included in UI/UX design services?",
+        "You receive full ownership of the master Figma workspace, interactive prototypes, reusable design tokens, vector brand assets (.SVG, .AI), and developer-ready component specs."
+      ],
+      [
+        "Can you redesign an existing SaaS product without disrupting users?",
+        "Yes—we audit friction points in your current interface, modernize navigation and visual hierarchy incrementally, and preserve familiar workflows so existing users adopt the upgrade effortlessly."
+      ],
+      [
+        "Do you convert Figma designs into production React or Next.js code?",
+        "Yes, our engineering team works directly with our designers to translate approved Figma systems into responsive Next.js, React, and mobile applications."
+      ],
     ],
     guarantees: [
       { title: "100% Copyright & Asset Ownership", desc: "You own all master Figma files, logos, vector assets, and design systems." },

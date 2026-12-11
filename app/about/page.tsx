@@ -6,8 +6,19 @@ import DigitalSpireVisual from "@/components/DigitalSpireVisual";
 import { Arrow, Back, MapPinIcon, GlobeNetworkIcon, LayersIcon, PhoneIcon, WebIcon } from "@/components/Icons";
 
 export const metadata: Metadata = {
-  title: "About Us – KoderFors Technologies & Digital Solutions",
-  description: "Learn about KoderFors Technologies & Digital Solutions. USA-based engineering team delivering custom AI, enterprise software, modern web platforms, mobile apps, and UI/UX design.",
+  title: "About KoderFors | Custom Software & AI Engineering Partner",
+  description:
+    "Learn how KoderFors builds custom software, Next.js web apps, mobile platforms, and AI automation for global businesses with 100% code and IP ownership.",
+  alternates: {
+    canonical: "https://www.koderfors.com/about",
+  },
+  openGraph: {
+    title: "About KoderFors | Custom Software & AI Engineering Partner",
+    description:
+      "Learn how KoderFors builds custom software, Next.js web apps, mobile platforms, and AI automation for global businesses with 100% code and IP ownership.",
+    url: "https://www.koderfors.com/about",
+    type: "website",
+  },
 };
 
 export default function AboutPage() {

@@ -55,14 +55,14 @@ export default function SolutionsSection() {
       <div className="sol-head">
         <div className="svc-pill-badge">
           <span className="svc-pill-dot" />
-          <span>Our Services</span>
+          <span>Our Solutions</span>
         </div>
         <h2>
-          Everything Your Business Needs to  <em>Go Digital</em>
+          Custom Software, Web &amp; AI <em>Solutions</em>
         </h2>
-        {/* <p className="lead">
-          Explore our core engineering capabilities—from custom AI automation to full-stack platforms and mobile apps.
-        </p> */}
+        <p className="lead">
+          Solve complex operational challenges with dedicated full-stack development, modern React &amp; Next.js platforms, mobile apps, and enterprise AI automation.
+        </p>
       </div>
 
       <div className="sol-bento-grid">

@@ -5008,6 +5008,26 @@ html.lenis, html.lenis-smooth {
   font-weight: 700;
 }
 
+.team-email-link {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--deep-space-blue);
+  text-decoration: none;
+  transition: opacity 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.team-email-link:hover {
+  text-decoration: underline;
+  opacity: 0.88;
+}
+
+.foot-email-link {
+  color: var(--deep-space-blue) !important;
+  font-weight: 600 !important;
+}
+
 .team-location-pill {
   display: inline-flex;
   align-items: center;
@@ -6654,6 +6674,113 @@ h1, h2, h3, h4, p, span, a, label {
   font-weight: 600;
   color: #00171f;
   line-height: 1.45;
+}
+
+/* Case Study Visuals, Challenge/Solution/Impact & Service Links */
+.cs-project-visual-wrap {
+  margin: 20px 0 24px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  aspect-ratio: 16 / 9;
+  max-height: 380px;
+}
+
+.cs-detail-hero-visual {
+  margin-top: 30px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 16px 40px rgba(0, 23, 31, 0.1);
+  aspect-ratio: 16 / 9;
+  max-height: 440px;
+}
+
+.cs-project-visual-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cs-impact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.cs-impact-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+
+.cs-impact-highlight {
+  background: rgba(0, 52, 89, 0.04);
+  border-color: rgba(0, 52, 89, 0.2);
+}
+
+.cs-impact-label {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--deep-space-blue);
+  margin-bottom: 8px;
+}
+
+.cs-impact-card p {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #334155;
+  margin: 0;
+}
+
+.cs-footer-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.cs-service-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cs-service-links-lbl {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.cs-service-link-pill {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--deep-space-blue);
+  background: rgba(0, 52, 89, 0.06);
+  border: 1px solid rgba(0, 52, 89, 0.16);
+  padding: 4px 12px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.cs-service-link-pill:hover {
+  background: var(--deep-space-blue);
+  color: #ffffff;
+}
+
+@media (max-width: 900px) {
+  .cs-impact-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .sv-project-footer {

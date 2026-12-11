@@ -47,7 +47,7 @@ export default function Footer() {
       <div className="foot-in">
         <div>
           <b>KoderFors Technologies &amp; Digital Solutions</b>
-          <p>Welcome to the Digital World. USA-based engineering team delivering custom AI, enterprise software, web platforms, mobile apps, and UI/UX design worldwide.</p>
+          <p>Custom software development, Next.js web applications, mobile apps, and enterprise AI automation engineered for growing businesses worldwide.</p>
         </div>
         <div>
           <h4>Services</h4>
@@ -67,7 +67,7 @@ export default function Footer() {
         </div>
         <div>
           <h4>Contact &amp; Location</h4>
-          <a href="mailto:mzleodye75@gmail.com">mzleodye75@gmail.com</a>
+          <a href="mailto:mzleodye75@gmail.com" className="foot-email-link">mzleodye75@gmail.com</a>
           <p style={{ marginTop: 8, fontSize: 13, color: "#64748b" }}>
             <strong>Umar Darraz</strong>, Founder &amp; CEO<br />
             USA Based • Global Delivery

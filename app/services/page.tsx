@@ -6,9 +6,19 @@ import { services } from "@/components/servicesData";
 import { Arrow, PhoneIcon, Tick, LayersIcon, GlobeNetworkIcon } from "@/components/Icons";
 
 export const metadata: Metadata = {
-  title: "Our Services – Custom AI, Enterprise Software, Web & Mobile Engineering | KoderFors",
+  title: "Software, Web, Mobile & AI Development Services | KoderFors",
   description:
-    "Explore KoderFors Technologies & Digital Solutions full suite of digital services: Custom AI & Autonomous RAG, Bespoke SaaS & Enterprise Software, Next.js Web Platforms, iOS/Android Mobile Apps, and Figma UI/UX Design.",
+    "Explore KoderFors development services: custom software, SaaS & ERP systems, React.js & Next.js web apps, mobile app development, AI automation, and UI/UX.",
+  alternates: {
+    canonical: "https://www.koderfors.com/services",
+  },
+  openGraph: {
+    title: "Software, Web, Mobile & AI Development Services | KoderFors",
+    description:
+      "Explore KoderFors development services: custom software, SaaS & ERP systems, React.js & Next.js web apps, mobile app development, AI automation, and UI/UX.",
+    url: "https://www.koderfors.com/services",
+    type: "website",
+  },
 };
 
 // Category Icons mapping

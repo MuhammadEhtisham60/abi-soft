@@ -1,28 +1,29 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Arrow } from "../Icons";
 
 const faqs = [
   {
-    q: "What services do you offer?",
-    a: "AI solutions, custom software engineering, modern web applications, mobile apps, and UI/UX design — all delivered by our specialized, cross-functional team.",
+    q: "How much does custom software development cost?",
+    a: "Custom software development typically ranges from \$15,000 to \$35,000 for a focused MVP and \$40,000 to \$100,000+ for multi-tenant SaaS, CRM, or ERP platforms. Final pricing depends on feature complexity, user roles, third-party integrations, and compliance requirements—after a discovery call, we provide a transparent, fixed-scope milestone estimate.",
   },
   {
-    q: "Where are you based, and do you work with international clients?",
-    a: "We are proudly USA-based with headquarters in the United States and serve clients globally across North America, Europe, Asia, and worldwide with seamless remote-first collaboration.",
+    q: "How long does it take to develop a web application?",
+    a: "Most custom web applications take 6 to 12 weeks from discovery to production launch. Marketing sites and headless CMS platforms typically launch in 3 to 6 weeks, while complex enterprise portals or AI-integrated SaaS products are delivered in two-week agile sprints with live staging demos.",
   },
   {
-    q: "How do I get started with a project?",
-    a: "Send us a message or schedule a consultation. We will arrange a 30-minute discovery call to evaluate your goals, discuss architecture, and provide a clear, scoped execution plan.",
+    q: "What is the difference between custom software and off-the-shelf software?",
+    a: "Custom software is engineered around your exact business workflows with 100% source code ownership and zero recurring per-user fees, whereas off-the-shelf software forces your team into rigid templates and escalating SaaS subscriptions. Custom platforms also integrate cleanly with legacy databases and proprietary APIs.",
   },
   {
-    q: "How much does a project cost and what are your timelines?",
-    a: "Costs and timelines depend on project scope and complexity. After our initial discovery call, we provide a transparent, milestone-based quote and delivery roadmap so you know exactly what to expect before we begin.",
+    q: "Which technology is best for building scalable web applications?",
+    a: "Next.js with React, TypeScript, and PostgreSQL—paired with Redis caching and Node.js or Python/Django backend APIs—is one of the most reliable stacks for scalable web applications. It delivers fast server-side rendering, strong technical SEO, and horizontal cloud scalability.",
   },
   {
-    q: "How do you handle security and IP ownership?",
-    a: "You retain 100% full intellectual property and code ownership upon completion. We adhere to rigorous security standards, non-disclosure agreements (NDAs), and enterprise-grade data protection practices.",
+    q: "How do I choose the right software development company?",
+    a: "Look for a partner with verified production case studies, senior full-stack engineers, transparent milestone pricing, and guaranteed 100% intellectual property ownership. Ask to review live architectures, security practices, and post-launch support SLAs before signing.",
   },
 ];
 
@@ -34,8 +35,25 @@ export default function FaqSection() {
     setOpenIndex((prev) => (prev === idx ? null : idx));
   };
 
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
+      },
+    })),
+  };
+
   return (
     <section className="sec faq-section-container" id="faq">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <div className="faq-wrap">
         <div className="faq-intro-col">
           <div className="faq-pill-badge">
@@ -46,17 +64,13 @@ export default function FaqSection() {
             Frequently Asked <em>Questions</em>
           </h2>
           <p className="lead">
-            Everything you need to know about working with KoderFors Technologies. Have additional questions? We&apos;re here to help.
+            Clear answers on custom software pricing, web application timelines, scalable architectures, and how we partner with growing businesses.
           </p>
           <div className="faq-cta-box">
-            <a className="faq-ask-btn" href="mailto:mzleodye75@gmail.com">
+            <Link className="faq-ask-btn" href="/contact">
               <span>Ask a Question</span>
               <Arrow />
-            </a>
-            {/* <div className="faq-support-meta">
-              <span className="faq-online-dot" />
-              <span>Direct engineer response &bull; <strong>&lt; 2 hrs</strong></span>
-            </div> */}
+            </Link>
           </div>
         </div>
 

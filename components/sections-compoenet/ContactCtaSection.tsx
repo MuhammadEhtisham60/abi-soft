@@ -1,6 +1,7 @@
 "use client";
 
-import { Arrow, PhoneIcon, WebIcon, MapPinIcon } from "../Icons";
+import Link from "next/link";
+import { Arrow, WebIcon, MapPinIcon } from "../Icons";
 
 export default function ContactCtaSection() {
   return (
@@ -11,19 +12,19 @@ export default function ContactCtaSection() {
         <div className="contact-content">
           <div className="contact-pill-badge">
             <span className="contact-pill-dot" />
-            <span>Welcome to the Digital World</span>
+            <span>Start Your Next Project</span>
           </div>
           <h2>
-            Have an idea? <em>Let&apos;s build it.</em>
+            Ready to build software that <em>drives real growth?</em>
           </h2>
           <p>
-            Tell us what you need: AI, custom software, web platforms, mobile apps, or UI/UX design. Reach out to our team and let&apos;s discuss your project.
+            Tell us about your goals—whether you need custom software development, a scalable SaaS or web application, a mobile app, or AI workflow automation. Receive a clear scope and timeline within 4 business hours.
           </p>
           <div className="contact-actions">
-            <a className="contact-btn-primary" href="mailto:mzleodye75@gmail.com">
-              <span>Let&apos;s Talk</span>
+            <Link className="contact-btn-primary" href="/contact">
+              <span>Request a Free Estimate</span>
               <Arrow />
-            </a>
+            </Link>
           </div>
         </div>
 

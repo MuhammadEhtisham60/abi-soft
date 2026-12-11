@@ -2,9 +2,16 @@ import type { Metadata } from "next";
 import CaseStudyClient from "../case-study/CaseStudyClient";
 
 export const metadata: Metadata = {
-  title: "Case Studies & Enterprise Portfolio – KoderFors Technologies & Digital Solutions",
+  title: "Enterprise Software & AI Case Studies | KoderFors",
   description:
-    "Explore 9 verified enterprise case studies and production codebases built by KoderFors Technologies: Dual-database ERPs, RAG AI legal engines, multi-tenant SaaS, and luxury mobility platforms.",
+    "Explore 9 production case studies by KoderFors: dual-database ERPs, legal RAG AI platforms, multi-tenant SaaS, and Next.js web applications built to scale.",
+  alternates: {
+    canonical: "https://www.koderfors.com/case-study",
+  },
+  robots: {
+    index: false,
+    follow: true,
+  },
 };
 
 export default function CaseStudiesPage() {
