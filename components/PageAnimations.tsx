@@ -49,6 +49,7 @@ export default function PageAnimations() {
 
       // Scroll-triggered reveals for inner-page sections & cards
       const revealGroups = [
+        ".cs-feature-card",
         ".sv-project-card",
         ".team-card",
         ".team-squad-card",

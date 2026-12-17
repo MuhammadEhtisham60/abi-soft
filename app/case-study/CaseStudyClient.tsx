@@ -5,8 +5,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageAnimations from "@/components/PageAnimations";
-import { allProjects, type ProjectCaseStudy } from "@/components/projectsData";
-import { services } from "@/components/servicesData";
+import { allProjects } from "@/components/projectsData";
 import { Arrow, WebIcon, MapPinIcon } from "@/components/Icons";
 
 const filterCategories = [
@@ -107,157 +106,63 @@ export default function CaseStudyClient() {
         </div>
       </section>
 
-      {/* ── 3. CASE STUDIES PROJECT CARDS ── */}
-      <main className="sv-projects-sec" style={{ paddingTop: 30 }}>
-        <div className="sv-projects-list">
-          {filteredProjects.map((proj, idx) => (
-            <article key={proj.id} className="sv-project-card" id={proj.id}>
-              {/* Card Top Header */}
-              <div className="sv-project-card-top">
-                <div className="sv-project-meta-badges">
-                  <span className="sv-project-num">Case Study 0{idx + 1}</span>
-                  <span className="sv-project-cat-pill">{proj.category}</span>
-                </div>
-                <div className="sv-project-tags" style={{ margin: 0 }}>
-                  <span className="sv-project-tag-pill" style={{ background: "#ffffff", color: "#003459", borderColor: "#cbd5e1" }}>
-                    Verified Production Codebase
-                  </span>
-                </div>
-              </div>
+      {/* ── 3. CASE STUDIES PROJECT CARDS (2-Column Editorial Image-Backdrop Grid) ── */}
+      <main className="sv-projects-sec" style={{ paddingTop: 28 }}>
+        <section className="cs-two-col-grid" aria-label="Case studies directory">
+          {filteredProjects.map((proj, idx) => {
+            const subtitle = proj.title.includes("—")
+              ? proj.title.split("—")[1].trim()
+              : proj.category;
+            const secondBadge = proj.tags[0];
 
-              {/* Title & Preview */}
-              <h2 className="sv-project-card-title">{proj.title}</h2>
-              <p className="sv-project-card-desc">{proj.shortDesc}</p>
-
-              {/* Project Visual Showcase */}
-              {proj.image && (
-                <div className="cs-project-visual-wrap">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={proj.image}
-                    alt={`${proj.shortTitle} — ${proj.category} platform engineered by KoderFors`}
-                    width={1200}
-                    height={675}
-                    className="cs-project-visual-img"
-                    loading={idx === 0 ? "eager" : "lazy"}
-                    decoding="async"
-                  />
-                </div>
-              )}
-
-              {/* Challenge, Solution & Business Impact */}
-              <div className="cs-impact-grid">
-                <div className="cs-impact-card">
-                  <span className="cs-impact-label">Client Challenge</span>
-                  <p>{proj.challenge}</p>
-                </div>
-                <div className="cs-impact-card">
-                  <span className="cs-impact-label">Solution Engineered</span>
-                  <p>{proj.solution}</p>
-                </div>
-                <div className="cs-impact-card cs-impact-highlight">
-                  <span className="cs-impact-label">Business Impact</span>
-                  <p>{proj.impact}</p>
-                </div>
-              </div>
-
-              {/* Technical Overview Box */}
-              <div className="sv-project-overview-box">
-                <h3 className="sv-project-subhead">Architecture &amp; Operational Overview</h3>
-                <p>{proj.overview}</p>
-              </div>
-
-              {/* Key Implemented Features */}
-              <div className="sv-project-features-block">
-                <h3 className="sv-project-subhead">Key Implemented Features</h3>
-                <div className="sv-project-features-grid">
-                  {proj.features.map((feat, fIdx) => (
-                    <div key={fIdx} className="sv-project-feat-item">
-                      <span className="sv-project-check">✓</span>
-                      <span>{feat}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Technology Stack Matrix */}
-              <div className="sv-project-stack-wrap">
-                <h3 className="sv-project-subhead">Verified Technology Stack &amp; Infrastructure</h3>
-                <div className="sv-project-stack-grid">
-                  {proj.techStack.frontend && (
-                    <div className="sv-stack-col">
-                      <span className="sv-stack-label">Frontend &amp; UI Architecture</span>
-                      <span className="sv-stack-val">{proj.techStack.frontend}</span>
-                    </div>
+            return (
+              <article key={proj.id} className="cs-feature-card" id={proj.id}>
+                {/* Background Image Layer behind the top & fading into white */}
+                <div className="cs-feature-bg" aria-hidden="true">
+                  {proj.image && (
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img
+                      src={proj.image}
+                      alt={`${proj.shortTitle} — ${proj.category} platform engineered by KoderFors`}
+                      title={`View ${proj.shortTitle} case study`}
+                      width={1200}
+                      height={675}
+                      className="cs-feature-bg-img"
+                      loading={idx < 2 ? "eager" : "lazy"}
+                      decoding="async"
+                    />
                   )}
-                  {proj.techStack.backend && (
-                    <div className="sv-stack-col">
-                      <span className="sv-stack-label">Backend &amp; API Logic</span>
-                      <span className="sv-stack-val">{proj.techStack.backend}</span>
-                    </div>
-                  )}
-                  {proj.techStack.databaseStorage && (
-                    <div className="sv-stack-col">
-                      <span className="sv-stack-label">Databases &amp; Cloud Storage</span>
-                      <span className="sv-stack-val">{proj.techStack.databaseStorage}</span>
-                    </div>
-                  )}
-                  {proj.techStack.integrations && (
-                    <div className="sv-stack-col">
-                      <span className="sv-stack-label">Integrations &amp; Protocol Gateway</span>
-                      <span className="sv-stack-val">{proj.techStack.integrations}</span>
-                    </div>
-                  )}
-                  {proj.techStack.asyncRealtime && (
-                    <div className="sv-stack-col">
-                      <span className="sv-stack-label">Async Workers &amp; WebSockets</span>
-                      <span className="sv-stack-val">{proj.techStack.asyncRealtime}</span>
-                    </div>
-                  )}
-                  {proj.techStack.devops && (
-                    <div className="sv-stack-col">
-                      <span className="sv-stack-label">DevOps &amp; Cloud Deployment</span>
-                      <span className="sv-stack-val">{proj.techStack.devops}</span>
-                    </div>
-                  )}
+                  <div className="cs-feature-fade" />
                 </div>
-              </div>
 
-              {/* Tags & Action Bar */}
-              <div className="sv-project-footer">
-                <div className="cs-footer-meta">
-                  <div className="sv-project-tags">
-                    {proj.tags.map((tag) => (
-                      <span key={tag} className="sv-project-tag-pill">
-                        {tag}
-                      </span>
-                    ))}
+                {/* Foreground Content */}
+                <div className="cs-feature-inner">
+                  {/* Top-Left Category Pills */}
+                  <div className="cs-feature-pills">
+                    <span className="cs-feature-pill">{proj.serviceCategory}</span>
+                    {secondBadge && <span className="cs-feature-pill">{secondBadge}</span>}
                   </div>
-                  <div className="cs-service-links">
-                    <span className="cs-service-links-lbl">Related Services:</span>
-                    {proj.serviceSlugs.map((slug) => {
-                      const svc = services.find((s) => s.slug === slug);
-                      if (!svc) return null;
-                      return (
-                        <Link key={slug} href={`/services/${slug}`} className="cs-service-link-pill">
-                          {svc.t}
-                        </Link>
-                      );
-                    })}
+
+                  {/* Lower Content on Smooth White Fade */}
+                  <div className="cs-feature-body">
+                    <h2 className="cs-feature-title">
+                      <Link href={`/case-study/${proj.id}`}>{proj.shortTitle}</Link>
+                    </h2>
+                    <p className="cs-feature-subtitle">{subtitle}</p>
+                    <p className="cs-feature-desc">{proj.shortDesc}</p>
+
+                    <footer className="cs-feature-footer">
+                      <Link href={`/case-study/${proj.id}`} className="cs-feature-cta">
+                        <span>Read Case Study</span>
+                        <Arrow />
+                      </Link>
+                    </footer>
                   </div>
                 </div>
-                <div className="sv-project-actions">
-                  <Link href={`/case-study/${proj.id}`} className="sv-proj-btn-primary">
-                    View Full Case Study <Arrow />
-                  </Link>
-                  <a href={mail} className="sv-proj-btn-outline">
-                    Inquire Architecture
-                  </a>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
+              </article>
+            );
+          })}
+        </section>
       </main>
 
       {/* ── 4. BOTTOM FOUNDER CONTACT CTA ── */}
