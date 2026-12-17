@@ -74,7 +74,10 @@ export default function PageAnimations() {
             duration: 0.65,
             delay: (idx % 3) * 0.08,
             ease: "power3.out",
-            clearProps: "transform,opacity",
+            onStart: () => {
+              el.style.transition = "none";
+            },
+            clearProps: "transform,opacity,transition",
           });
         });
       });

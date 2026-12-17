@@ -14,7 +14,7 @@
 - [Luxury Explorers ERP](https://www.koderfors.com/case-study/luxury-explorers-erp): Dual-database enterprise accounting and multi-destination RFP platform.
 - [Sublime VIP Concierge](https://www.koderfors.com/case-study/sublime-vip-concierge): Multi-tenant luxury travel, private aviation charter, and Amadeus GDS booking engine.
 - [CAFL AI Legal Intelligence](https://www.koderfors.com/case-study/cafl-ai-legal-rag): Conversational legal RAG platform with verified statutory citations and Stripe billing.
-- [Ownify AI (MaaS)](https://www.koderfors.com/case-study/ownify-ai-maas): Multi-tenant SaaS visual website builder with schema isolation and automated DNS/SSL provisioning.
+- [Ownify AI](https://www.koderfors.com/case-study/ownify-ai-maas): Multi-tenant SaaS visual website builder with schema isolation and automated DNS/SSL provisioning.
 - [EpsteinFiles Search](https://www.koderfors.com/case-study/epstein-files-investigative): High-concurrency investigative document intelligence and vector search platform.
 - [Luxury Explorers Collection (LEC)](https://www.koderfors.com/case-study/luxury-explorers-collection-lec): Next.js 14 luxury villa rental storefront and reservation management system.
 - [VibeLink Campus Platform](https://www.koderfors.com/case-study/vibelink-campus-community): Higher education club governance, event approval, and ticketing portal.

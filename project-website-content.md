@@ -118,7 +118,7 @@ Featuring a dual-surface architecture, CAFL AI provides legal professionals with
 
 ---
 
-## Portfolio Project 4: Ownify AI (MaaS) — Multi-Tenant CMS & Marketing Automation
+## Portfolio Project 4: Ownify AI — Multi-Tenant CMS & Marketing Automation
 
 ### A. Project Title
 **Ownify AI — Multi-Tenant Model-as-a-Service, Headless Visual Website Builder & Automation Platform**
@@ -127,7 +127,7 @@ Featuring a dual-surface architecture, CAFL AI provides legal professionals with
 Ownify AI is a multi-tenant B2B SaaS platform enabling businesses to deploy branded digital experiences, manage isolated tenant data schemas, and construct dynamic landing pages with a drag-and-drop visual builder. It integrates automated custom domain DNS provisioning, multi-schema PostgreSQL databases, and autonomous web data extraction.
 
 ### C. Full Project Overview
-Ownify AI (MaaS) provides digital agencies and marketing organizations with an all-in-one infrastructure for deploying branded web presences and automated client marketing funnels. Utilizing schema-level tenant isolation, the platform guarantees complete data privacy and performance stability across thousands of enterprise tenants on a shared application cluster.
+Ownify AI provides digital agencies and marketing organizations with an all-in-one infrastructure for deploying branded web presences and automated client marketing funnels. Utilizing schema-level tenant isolation, the platform guarantees complete data privacy and performance stability across thousands of enterprise tenants on a shared application cluster.
 
 The system features an intuitive visual website builder allowing users to assemble modular layouts with live multi-viewport previews and real-time component styling. To streamline client onboarding, Ownify AI incorporates an automated 5-step custom domain configuration wizard that verifies DNS CNAME records, provisions SSL certificates, and maps domains directly to the tenant's isolated database schema.
 

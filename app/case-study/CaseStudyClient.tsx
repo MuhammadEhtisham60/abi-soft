@@ -175,7 +175,7 @@ export default function CaseStudyClient() {
               <span className="contact-pill-dot" />
               <span>Direct Founder Consultation</span>
             </div>
-            <h2>
+            <h2 style={{ fontSize: '26px' }}>
               Ready to engineer your <em>next breakthrough system?</em>
             </h2>
             <p>

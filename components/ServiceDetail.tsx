@@ -182,7 +182,7 @@ export default function ServiceDetail({ service: s }: { service: Service }) {
         {/* Banner Two-Column Content */}
         <div className="sv-banner-container">
           <div className="sv-banner-grid">
-            
+
             {/* Left Column: Breadcrumbs + Category Tag + Title + 1-2 line description */}
             <div className="sv-banner-left">
               {/* Breadcrumb */}
@@ -262,7 +262,7 @@ export default function ServiceDetail({ service: s }: { service: Service }) {
               </div>
             ))}
           </div>
-<br></br>
+          <br></br>
           {/* ROI Highlights Banner */}
           <div className="sv-roi-banner">
             <div className="sv-roi-header">
@@ -409,7 +409,7 @@ export default function ServiceDetail({ service: s }: { service: Service }) {
             ))}
           </div>
         </section>
-        
+
         {/* ── 2G. FAQ ACCORDION ── */}
         <section className="sec sv-faq-sec">
           <div className="head">
@@ -447,7 +447,7 @@ export default function ServiceDetail({ service: s }: { service: Service }) {
                 <span className="contact-pill-dot" />
                 <span>Let's Discuss Your Project</span>
               </div>
-              <h2>
+              <h2 style={{ fontSize: '22px' }}>
                 Ready to engineer your <em>{s.t}?</em>
               </h2>
               <p>
