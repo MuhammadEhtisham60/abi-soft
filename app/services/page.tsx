@@ -199,66 +199,21 @@ export default function ServicesPage() {
                           </p>
                         </div>
 
-                        {/* Description */}
-                        <p style={{ fontSize: "14.5px", lineHeight: "1.65", color: "#475569", marginBottom: "12px" }}>
-                          {service.intro || service.desc}
+                        {/* 2-Line Description */}
+                        <p
+                          style={{
+                            fontSize: "14.5px",
+                            lineHeight: "1.65",
+                            color: "#475569",
+                            marginBottom: 0,
+                            display: "-webkit-box",
+                            WebkitLineClamp: 2,
+                            WebkitBoxOrient: "vertical",
+                            overflow: "hidden",
+                          }}
+                        >
+                          {service.desc || service.intro}
                         </p>
-                        <p style={{ fontSize: "13.5px", lineHeight: "1.65", color: "#64748b", marginBottom: "16px" }}>
-                          {service.marketPerspective.description}
-                        </p>
-
-                        {/* Core Deliverables Summary */}
-                        <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "8px", marginBottom: "16px", background: "#f8fafc", padding: "14px 16px", borderRadius: "12px", border: "1px solid #e2e8f0" }}>
-                          {service.offers.map(([offerTitle, offerDesc]) => (
-                            <div key={offerTitle} style={{ fontSize: "13px", lineHeight: "1.55", color: "#334155" }}>
-                              <strong style={{ color: "#00171f" }}>{offerTitle}:</strong> {offerDesc}
-                            </div>
-                          ))}
-                        </div>
-
-                        {/* Key Highlights Checklist */}
-                        {service.features && (
-                          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))", gap: "10px", marginBottom: "16px" }}>
-                            {service.features.slice(0, 4).map((feat) => (
-                              <div key={feat} style={{ display: "flex", alignItems: "flex-start", gap: "8px", fontSize: "13px", color: "#334155" }}>
-                                <span style={{ color: "var(--pri, #003459)", fontWeight: 800, flexShrink: 0 }}>✓</span>
-                                <span>{feat}</span>
-                              </div>
-                            ))}
-                          </div>
-                        )}
-
-                        {/* Tech Stack Chips */}
-                        <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", marginBottom: "14px" }}>
-                          {service.stack.slice(0, 6).map((tech) => (
-                            <span
-                              key={tech}
-                              style={{
-                                fontSize: "11px",
-                                fontWeight: 600,
-                                color: "#475569",
-                                background: "#f8fafc",
-                                border: "1px solid #e2e8f0",
-                                padding: "3px 10px",
-                                borderRadius: "6px",
-                              }}
-                            >
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
-
-                        {/* Related Case Studies */}
-                        {service.projects.length > 0 && (
-                          <div className="cs-service-links">
-                            <span className="cs-service-links-lbl">Case Studies:</span>
-                            {service.projects.map((proj) => (
-                              <Link key={proj.id} href={`/case-study/${proj.id}`} className="cs-service-link-pill">
-                                {proj.shortTitle}
-                              </Link>
-                            ))}
-                          </div>
-                        )}
                       </div>
 
                       {/* Actions */}
@@ -279,7 +234,7 @@ export default function ServicesPage() {
                           Explore Detailed <Arrow />
                         </Link>
                         <Link
-                          href={`/contact?service=${service.slug}`}
+                          href="/contact"
                           style={{
                             fontSize: "13.5px",
                             fontWeight: 600,
@@ -446,24 +401,12 @@ export default function ServicesPage() {
               Direct answers on software costs, delivery timelines, technology choices, and full intellectual property ownership before you start.
             </p>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))", gap: "18px" }}>
+          <div className="svc-faq-grid">
             {services.flatMap((s) =>
-              s.faq.slice(0, 2).map(([q, a]) => (
-                <div
-                  key={`${s.slug}-${q}`}
-                  style={{
-                    background: "#ffffff",
-                    border: "1px solid #e2e8f0",
-                    borderRadius: "16px",
-                    padding: "22px 24px",
-                  }}
-                >
-                  <h3 style={{ fontSize: "16px", fontWeight: 700, color: "#00171f", marginBottom: "8px" }}>
-                    {q}
-                  </h3>
-                  <p style={{ fontSize: "13.5px", color: "#475569", lineHeight: "1.65", margin: 0 }}>
-                    {a}
-                  </p>
+              s.faq.map(([q, a]) => (
+                <div key={`${s.slug}-${q}`} className="svc-faq-card">
+                  <h3>{q}</h3>
+                  <p>{a}</p>
                 </div>
               ))
             )}
